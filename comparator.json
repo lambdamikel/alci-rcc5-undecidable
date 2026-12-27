@@ -1,0 +1,12 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "ALCIRCC5.enc_general",
+    "ALCIRCC5.enc_sets",
+    "ALCIRCC5.enc_finite",
+    "ALCIRCC5.CM2.compile_correct"
+  ],
+  "definition_names": [],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}

@@ -1,0 +1,166 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Undecidability of concept satisfiability in the description logic ALCI_RCC5"
+  description: >-
+    ALCI_RCC5 is the description logic ALCI whose roles are the five RCC5 relations between regions
+    (equal, proper part, its converse, partial overlap, disjoint). The formalization reduces the halting
+    problem of two-counter machines to concept satisfiability in this logic. For every machine M it
+    defines a concept that is satisfiable if and only if M runs forever, and a second concept that has a
+    finite model if and only if M halts. The first equivalence is also proved for models that consist of
+    actual non-empty sets, without a composition table. A translation connects the machines used here with
+    those of Dudenhefner (FSCD 2022), for which the undecidability of halting is known. With that known
+    result, which is cited and not formalized, and with the computability of the explicitly given
+    translations, neither satisfiability nor finite satisfiability in ALCI_RCC5 is decidable. The value of a
+    counter is the position of a region relative to a chain of regions, made exact by the condition
+    "nested or disjoint, but not overlapping".
+  authors:
+    - "Michael Wessel"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Michael Wessel"
+
+classification:
+  arxiv: ["cs.LO", "math.LO"]
+  msc2020: ["03D35", "03B70", "68T27"]
+
+sources:
+  - title: "Concept satisfiability in ALCI_RCC5 is undecidable, in general and in finite models"
+    authors:
+      - "Claude Opus 5.6 (Anthropic)"
+      - "Michael Wessel"
+    id: "https://github.com/lambdamikel/alcircc5/blob/dcfafc34577b369bd78afee3ffedbb6beedb75b2/papers/undecidability/undecidability.pdf"
+    type: "paper"
+    location: "GitHub repository lambdamikel/alcircc5, 26 December 2026, revised 27 December 2026"
+    relationship: "formalizes"
+    note: >-
+      Not peer-reviewed. The byline is given as it stands on the paper: the proofs, the text and the Lean
+      files are by an AI system. The Lean proof and the paper were written together.
+    author_endorsement: "participated"
+  - title: "Qualitative spatial reasoning with the ALCI_RCC family: first results and unanswered questions"
+    authors: ["Michael Wessel"]
+    contributors:
+      - name: "Michael Wessel"
+        role: "problem-proposer"
+    id: "Technical Report FBI-HH-M-324/03, Fachbereich Informatik, Universitaet Hamburg, 2002/2003"
+    type: "paper"
+    location: "https://github.com/lambdamikel/alcircc5/blob/dcfafc34577b369bd78afee3ffedbb6beedb75b2/papers/report7.pdf"
+    relationship: "background"
+    note: "Defines the logic and asks whether its concept satisfiability is decidable."
+    author_endorsement: "participated"
+  - title: "Certified Decision Procedures for Two-Counter Machines"
+    authors: ["Andrej Dudenhefner"]
+    id: "https://doi.org/10.4230/LIPIcs.FSCD.2022.16"
+    type: "paper"
+    relationship: "background"
+    note: >-
+      Source of the machine model CM2 and, as Theorem 6, of the undecidability of its halting problem. That
+      theorem is used to conclude undecidability and is not formalized here.
+    author_endorsement: "not-contacted"
+  - title: "Computation: Finite and Infinite Machines"
+    authors: ["Marvin L. Minsky"]
+    id: "Prentice-Hall, 1967"
+    type: "book"
+    relationship: "background"
+    note: "Undecidability of halting for two-counter machines."
+    author_endorsement: "n/a"
+  - title: "Modal logics of topological relations"
+    authors: ["Carsten Lutz", "Frank Wolter"]
+    id: "https://doi.org/10.2168/LMCS-2(2:5)2006"
+    type: "paper"
+    relationship: "background"
+    note: >-
+      Proves undecidability for RCC5 on classes of models with suitable suprema, and for RCC8 also over
+      arbitrary models. The case of arbitrary RCC5 models is left open there.
+    author_endorsement: "not-contacted"
+  - title: "Investigation of the Tradeoff between Expressiveness and Complexity in Description Logics with Spatial Operators"
+    authors: ["N. Gabrielli"]
+    id: "PhD thesis, University of Verona, 2009"
+    type: "other"
+    location: "https://iris.univr.it/bitstream/11562/337448/1/tesi%20gabrielli.pdf"
+    relationship: "independently-proves"
+    note: >-
+      Theorem 4.11 states the undecidability of ALCI_RCC5. We found no argument there for the step from the
+      model of all regular closed sets to arbitrary models. The proof formalized here is different and does
+      not use the thesis.
+    author_endorsement: "not-contacted"
+  - title: "Satisfiability in Two-Variable Logic with Transitivity and Transitive Closure"
+    authors: ["Jakub Michaliszyn"]
+    id: "arXiv:2612.26503"
+    type: "paper"
+    relationship: "background"
+    note: >-
+      Ten days older. Its undecidability proof, by a tiling and for a different logic, has the same central
+      idea: positions on two axes, colours modulo 5, and one shared element that carries both. The two proofs
+      were found independently.
+
+related_formalizations:
+  - id: "https://github.com/lambdamikel/alcircc5/tree/dcfafc34577b369bd78afee3ffedbb6beedb75b2/papers/undecidability/lean"
+    relationship: "builds-on"
+    note: >-
+      The original files (Lean 4.33.1). This repository is a port to Lean 4.37.1 and its module system with
+      new names and comments. The proofs are otherwise the same.
+
+status:
+  scope: >-
+    Four equivalences are proved: three between satisfiability of an explicitly defined concept and the
+    behaviour of a two-counter machine, and one between two machine models. Not formalized: the undecidability
+    of the halting problem of two-counter machines (cited), and a statement that the two translations are
+    computable in the sense of recursion theory (they are given as Lean programs in Challenge.lean).
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Claude Opus 5.6"]
+      framework: "Claude Code"
+      tool_setup: "Found the reduction, wrote the Lean files and the paper, and prepared this repository."
+    - method: "agent"
+      models: ["Astra 6.3"]
+      framework: "Codex"
+      tool_setup: "Reviewed the original proof and wrote ALCIRCC5/Machines.lean."
+    - method: "agent"
+      models: ["Claude Fable 5", "Claude Opus 4.8", "Claude Opus 5", "Claude Fable 5.2"]
+      framework: "Claude Code"
+      tool_setup: "Earlier stages of the project, from which the definition of the logic and most of ALCIRCC5/Semantics.lean are taken."
+  notes: >-
+    Michael Wessel defined the logic, asked the question, directed the AI systems, and early in the project
+    proposed a counter in each of two chains. All Lean code was written by AI systems.
+
+fidelity:
+  divergences: "None known. The definitions and the first three theorems are those of the paper; the fourth is stated there in prose."
+
+review:
+  status: "agent-reviewed"
+  reviewers:
+    - "Astra 6.3 (OpenAI)"
+  notes: >-
+    Astra 6.3 rebuilt the original Lean files, compared the statements with the paper, and found no gap. The
+    review is at papers/undecidability/review in the repository lambdamikel/alcircc5. It covers the original
+    files, not the changes made for this repository. No human expert has reviewed the proof or the statements.
+
+alignment:
+  namespace: "ALCIRCC5"
+  statements:
+    - source: "Theorem 1"
+      lean: "ALCIRCC5.enc_general"
+      module: "ALCIRCC5.Undecidability"
+      status: "proved"
+    - source: "Theorem 1, for families of non-empty sets (Section 5, item 2)"
+      lean: "ALCIRCC5.enc_sets"
+      module: "ALCIRCC5.Undecidability"
+      status: "proved"
+      note: "Arbitrary sets. The remark on regular closed sets in the paper is not formalized."
+    - source: "Theorem 2"
+      lean: "ALCIRCC5.enc_finite"
+      module: "ALCIRCC5.Undecidability"
+      status: "proved"
+    - source: "Section 1, paragraph on machines"
+      lean: "ALCIRCC5.CM2.compile_correct"
+      module: "ALCIRCC5.Machines"
+      status: "proved"
+
+acknowledgements: "Lean 4 (no libraries); Comparator, nanoda and con-ron for the independent checks."
